@@ -1,0 +1,309 @@
+:root {
+  /* Cores base inspiradas na sua logo (azul + teal) */
+  --brand-900: #0b1f2a;
+  --brand-800: #0f2d3d;
+  --brand-700: #163f57;
+
+  --brand: #1f6fa4;       /* azul principal */
+  --brand-600: #2b7fb1;
+  --brand-500: #3a93c3;
+
+  --accent: #2bb7c6;      /* teal */
+  --accent-600: #1aa6b5;
+
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6c7a89;
+  --text: #101418;
+
+  --border: rgba(16, 20, 24, 0.08);
+  --shadow: 0 10px 30px rgba(16, 20, 24, 0.10);
+
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: inherit; }
+
+.btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 600;
+  transition: transform .05s ease, opacity .2s ease, box-shadow .2s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btnPrimary {
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  color: white;
+  box-shadow: 0 10px 20px rgba(31, 111, 164, 0.25);
+}
+.btnPrimary:hover { opacity: .95; }
+
+.btnGhost {
+  background: rgba(16, 20, 24, 0.04);
+  border: 1px solid var(--border);
+}
+.btnGhost:hover { background: rgba(16, 20, 24, 0.06); }
+
+.input, .select {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 11px 12px;
+  outline: none;
+  background: white;
+}
+.input:focus, .select:focus {
+  border-color: rgba(31, 111, 164, 0.5);
+  box-shadow: 0 0 0 4px rgba(31, 111, 164, 0.12);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+.table th {
+  font-size: 13px;
+  color: rgba(16, 20, 24, .65);
+  font-weight: 600;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(16, 20, 24, 0.03);
+  font-size: 12px;
+}
+
+.pageWrap {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fundo com “cara de landing page” */
+.pageWrap::before {
+  content: "";
+  position: absolute;
+  inset: -200px -200px auto auto;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at 30% 30%, rgba(43, 183, 198, .35), transparent 65%),
+              radial-gradient(circle at 70% 70%, rgba(31, 111, 164, .35), transparent 60%);
+  filter: blur(12px);
+  transform: rotate(10deg);
+}
+
+.pageWrap::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -250px -250px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle at 30% 30%, rgba(31, 111, 164, .20), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(43, 183, 198, .18), transparent 60%);
+  filter: blur(12px);
+  transform: rotate(-10deg);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.brandTitle {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brandTitle b { font-size: 16px; }
+.brandTitle span { font-size: 12px; color: rgba(16, 20, 24, 0.65); }
+
+.userPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(6px);
+}
+
+.pillNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(16, 20, 24, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.pillLink {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: rgba(16, 20, 24, 0.75);
+}
+.pillLink:hover { background: rgba(16, 20, 24, 0.05); }
+
+.pillLinkActive {
+  color: white;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  box-shadow: 0 10px 18px rgba(31, 111, 164, 0.20);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.heroLeft {
+  padding: 18px;
+}
+.kicker {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  color: rgba(16, 20, 24, 0.65);
+  font-size: 12px;
+}
+.kickerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+}
+
+.heroTitle {
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+.heroTitle span {
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroText {
+  margin: 0;
+  color: rgba(16, 20, 24, 0.65);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.heroRight {
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.watermark {
+  position: absolute;
+  right: 14px;
+  top: 6px;
+  font-size: 96px;
+  font-weight: 800;
+  letter-spacing: -4px;
+  color: rgba(31, 111, 164, 0.10);
+  user-select: none;
+}
+.illustrationBox {
+  height: 210px;
+  border-radius: 18px;
+  border: 1px dashed rgba(31, 111, 164, 0.30);
+  background:
+    linear-gradient(135deg, rgba(31, 111, 164, 0.10), rgba(43, 183, 198, 0.08)),
+    radial-gradient(circle at 30% 30%, rgba(43, 183, 198, .20), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(31, 111, 164, .20), transparent 60%);
+}
+
+.contentCard {
+  padding: 16px;
+}
+
+.pageTitle {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.pageSubtitle {
+  margin: 0 0 14px;
+  color: rgba(16, 20, 24, 0.6);
+  font-size: 13px;
+}
+
+.formGrid {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; }
+  .heroTitle { font-size: 28px; }
+}

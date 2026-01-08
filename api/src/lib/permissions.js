@@ -1,0 +1,41 @@
+const PERMS = {
+  USERS_MANAGE: "USERS_MANAGE",
+
+  RESIDENTS_READ: "RESIDENTS_READ",
+  RESIDENTS_WRITE: "RESIDENTS_WRITE",
+
+  VISITS_READ: "VISITS_READ",
+  VISITS_WRITE: "VISITS_WRITE",
+
+  ANNOUNCEMENTS_READ: "ANNOUNCEMENTS_READ",
+  ANNOUNCEMENTS_WRITE: "ANNOUNCEMENTS_WRITE",
+
+  OCCURRENCES_READ: "OCCURRENCES_READ",
+  OCCURRENCES_WRITE: "OCCURRENCES_WRITE",
+};
+
+const ALL = Object.values(PERMS);
+
+const rolePermissions = {
+  ADMIN: ALL,
+
+  SINDICO: ALL.filter((p) => p !== PERMS.USERS_MANAGE),
+
+  PORTARIA: [
+    PERMS.VISITS_READ,
+    PERMS.VISITS_WRITE,
+    PERMS.RESIDENTS_READ,
+    PERMS.OCCURRENCES_READ,
+    PERMS.OCCURRENCES_WRITE,
+    PERMS.ANNOUNCEMENTS_READ,
+  ],
+
+  FUNCIONARIO: [PERMS.ANNOUNCEMENTS_READ],
+};
+
+function hasPermission(role, perm) {
+  const perms = rolePermissions[role] || [];
+  return perms.includes(perm);
+}
+
+module.exports = { PERMS, rolePermissions, hasPermission };

@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  SINDICO
+  PORTARIA
+  FUNCIONARIO
+}
+
+model Tenant {
+  id            Int      @id @default(autoincrement())
+  name          String
+  slug          String   @unique
+  primaryDomain String?  @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  users         User[]
+  residents     Resident[]
+}
+
+model User {
+  id                 Int      @id @default(autoincrement())
+
+  tenantId           Int
+  tenant             Tenant   @relation(fields: [tenantId], references: [id])
+
+  username           String
+  name               String
+  passwordHash       String
+  role               Role
+
+  mustChangePassword Boolean  @default(true)
+  isActive           Boolean  @default(true)
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([tenantId, username])
+  @@index([tenantId])
+}
+
+model Resident {
+  id          Int      @id @default(autoincrement())
+
+  tenantId    Int
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+
+  name        String
+  apartment   String
+  role        String
+  photoUrl    String?
+  carPhotoUrl String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
+}

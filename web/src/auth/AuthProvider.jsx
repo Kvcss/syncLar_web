@@ -50,7 +50,6 @@ export default function AuthProvider({ children }) {
         setBooting(false);
       }
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -63,7 +62,6 @@ export default function AuthProvider({ children }) {
       }
     );
     return () => api.interceptors.response.eject(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const value = useMemo(

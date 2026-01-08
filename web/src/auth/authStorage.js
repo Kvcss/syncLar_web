@@ -1,4 +1,4 @@
-const KEY = "synclar_token";
+const KEY = "token";
 
 export function saveToken(token) {
   localStorage.setItem(KEY, token);

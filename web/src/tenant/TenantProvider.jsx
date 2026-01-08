@@ -19,9 +19,7 @@ export default function TenantProvider({ children }) {
       }
     })();
 
-    return () => {
-      alive = false;
-    };
+    return () => { alive = false; };
   }, []);
 
   const value = useMemo(() => ({ tenant }), [tenant]);
